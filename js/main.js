@@ -224,6 +224,140 @@
     touchY = null;
   });
 
+  /* ---------- planes: armador de paquete a medida ---------- */
+  const builder = $('.builder');
+  if (builder) {
+    const PRESETS = {
+      basico: { name: 'Básico', qty: { posts: 2, reels: 0, carruseles: 0, historias: 2, interactivas: 0 }, extras: ['Copywriting', 'Calendario de contenido', 'Diseño'] },
+      pro: { name: 'Pro', qty: { posts: 2, reels: 0, carruseles: 1, historias: 3, interactivas: 0 }, extras: ['Copywriting', 'Calendario de contenido', 'Diseño'] },
+      premium: { name: 'Premium', qty: { posts: 3, reels: 2, carruseles: 2, historias: 3, interactivas: 0 }, extras: ['Calendario de contenido'] },
+    };
+    const MAIL = 'gabrielabustosdb@gmail.com';
+    const form = $('.builder__form', builder);
+    const ticket = $('.ticket', builder);
+    const lines = $('.ticket__lines', ticket);
+    const baseEl = $('.ticket__base', ticket);
+    const send = $('.ticket__send', ticket);
+    const countEl = $('.builder__dock-count', builder);
+    const qtys = $$('.qty', form);
+    let base = null; // plan del que se partió
+    const state = {};
+    qtys.forEach((q) => (state[q.dataset.key] = 0));
+
+    const checked = (name) => $$(`input[name="${name}"]:checked`, form).map((i) => i.value);
+    const plural = (n, one, many) => (n === 1 ? one : many);
+    const LABELS = {
+      posts: ['post', 'posts'], reels: ['reel', 'reels'], carruseles: ['carrusel', 'carruseles'],
+      historias: ['historia', 'historias'], interactivas: ['historia interactiva', 'historias interactivas'],
+    };
+
+    const summary = () => {
+      const content = qtys.filter((q) => state[q.dataset.key] > 0).map((q) => {
+        const n = state[q.dataset.key];
+        const [one, many] = LABELS[q.dataset.key];
+        return { n, text: `${n} ${plural(n, one, many)}` };
+      });
+      return {
+        content, extras: checked('extra'), redes: checked('red'),
+        marca: form.elements.marca.value.trim(), nota: form.elements.nota.value.trim(),
+      };
+    };
+
+    const buildText = (s) => {
+      const out = ['¡Hola Gabi! Quiero armar un plan de redes para mi marca.', ''];
+      if (s.marca) out.push(`Marca: ${s.marca}`);
+      out.push(`Punto de partida: ${base ? `plan ${PRESETS[base].name} (ajustado)` : 'plan a medida'}`);
+      if (s.content.length) { out.push('', 'Contenido por semana:'); s.content.forEach((c) => out.push(`- ${c.text}`)); }
+      if (s.extras.length) { out.push('', 'Servicios:'); s.extras.forEach((e) => out.push(`- ${e}`)); }
+      if (s.redes.length) out.push('', `Redes: ${s.redes.join(', ')}`);
+      if (s.nota) out.push('', `Comentarios: ${s.nota}`);
+      return out.join('\n');
+    };
+
+    const li = (html, cls = '') => `<li${cls ? ` class="${cls}"` : ''}>${html}</li>`;
+    const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+    const render = (changedKey) => {
+      const s = summary();
+      let html = '';
+      if (s.content.length) {
+        html += li('Por semana', 'is-sub');
+        html += s.content.map((c) => {
+          const [, many] = c.text.split(/ (.+)/);
+          return li(`<span>${esc(many)}</span><b>× ${c.n}</b>`);
+        }).join('');
+      }
+      if (s.extras.length) html += li('Servicios', 'is-sub') + s.extras.map((e) => li(`<span>${esc(e)}</span><b>✓</b>`)).join('');
+      if (s.redes.length) html += li('Redes', 'is-sub') + li(`<span>${esc(s.redes.join(' · '))}</span>`);
+      lines.innerHTML = html;
+      const items = s.content.length + s.extras.length;
+      ticket.classList.toggle('has-items', items > 0);
+      ticket.classList.toggle('is-empty', items === 0);
+      baseEl.textContent = base ? `Basado en ${PRESETS[base].name}` : 'A medida';
+      if (countEl) countEl.textContent = items;
+      const subject = `Plan a medida${s.marca ? ` — ${s.marca}` : ''}`;
+      send.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText(s))}`;
+
+      qtys.forEach((q) => {
+        const v = state[q.dataset.key];
+        $('.qty__val', q).textContent = v;
+        q.classList.toggle('is-on', v > 0);
+        $('[data-delta="-1"]', q).disabled = v <= 0;
+        $('[data-delta="1"]', q).disabled = v >= parseInt(q.dataset.max, 10);
+      });
+
+      if (animated() && changedKey !== undefined) {
+        gsap.fromTo(ticket, { scale: 1.015 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1, .5)' });
+      }
+    };
+
+    qtys.forEach((q) => {
+      q.addEventListener('click', (e) => {
+        const b = e.target.closest('.qty__btn');
+        if (!b || b.disabled) return;
+        const key = q.dataset.key;
+        state[key] = Math.max(0, Math.min(parseInt(q.dataset.max, 10), state[key] + parseInt(b.dataset.delta, 10)));
+        render(key);
+        if (animated()) gsap.fromTo($('.qty__val', q), { yPercent: b.dataset.delta > 0 ? 60 : -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'expo.out' });
+      });
+    });
+    form.addEventListener('change', () => render('chips'));
+    form.addEventListener('input', (e) => { if (e.target.matches('input[type="text"], textarea')) render(); });
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    const applyPreset = (key) => {
+      const p = PRESETS[key];
+      base = key;
+      Object.assign(state, p.qty);
+      $$('input[name="extra"]', form).forEach((i) => (i.checked = p.extras.includes(i.value)));
+      render('preset');
+      if (animated()) gsap.fromTo($$('.qty, .chip', form), { x: -14, opacity: 0.3 }, { x: 0, opacity: 1, duration: 0.6, stagger: 0.025, ease: 'expo.out' });
+    };
+
+    $$('[data-use-plan]').forEach((btn) => btn.addEventListener('click', () => {
+      applyPreset(btn.dataset.usePlan);
+      if (shared.scrollTo) shared.scrollTo(builder);
+      else builder.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Plan ${PRESETS[btn.dataset.usePlan].name} cargado: ajustalo como quieras`);
+    }));
+
+    $('.ticket__reset', ticket).addEventListener('click', () => {
+      base = null;
+      Object.keys(state).forEach((k) => (state[k] = 0));
+      $$('input[name="extra"]', form).forEach((i) => (i.checked = false));
+      render('reset');
+    });
+    $('.ticket__copy', ticket).addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildText(summary()));
+        showToast('Resumen copiado ✓ pegalo donde quieras');
+      } catch { showToast('No se pudo copiar: usá “Enviar mi plan”'); }
+    });
+    const dockBtn = $('.builder__dock-btn', builder);
+    if (dockBtn) dockBtn.addEventListener('click', () => (shared.scrollTo ? shared.scrollTo(ticket) : ticket.scrollIntoView({ behavior: 'smooth' })));
+    render();
+  }
+
   if (!hasGsap) {
     root.classList.add('no-anim');
     $$('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
@@ -551,6 +685,26 @@
     });
     gsap.from('.edu__cert', { rotateY: -35, rotateX: 10, y: 80, autoAlpha: 0, duration: 1.6, scrollTrigger: { trigger: '.edu', start: 'top 80%' } });
     gsap.to('.edu__shine', { xPercent: 200, duration: 1.6, ease: 'power2.inOut', delay: 0.6, scrollTrigger: { trigger: '.edu', start: 'top 70%' } });
+  }
+
+  /* ---------- planes ---------- */
+  if (!reduce) {
+    // La tarjeta tiene transición CSS de transform (hover): se desactiva mientras anima GSAP
+    gsap.from('.plan', {
+      y: 120, rotateX: -18, transformPerspective: 1200, autoAlpha: 0, duration: 1.4, stagger: 0.12,
+      onStart() { this.targets().forEach((el) => el.classList.add('is-animating')); },
+      onComplete() { this.targets().forEach((el) => { el.classList.remove('is-animating'); gsap.set(el, { clearProps: 'transform' }); }); },
+      scrollTrigger: { trigger: '.plans__grid', start: 'top 85%' },
+    });
+    gsap.from('.plan__badge', { scale: 0, rotate: -180, duration: 1.6, ease: 'elastic.out(1,.5)', delay: 0.5, scrollTrigger: { trigger: '.plans__grid', start: 'top 85%' } });
+    gsap.from('.plan__ribbon', { y: -30, autoAlpha: 0, rotate: -20, duration: 1, delay: 0.6, scrollTrigger: { trigger: '.plans__grid', start: 'top 85%' } });
+    $$('.plan__hero strong').forEach((el) => {
+      const end = parseInt(el.textContent, 10); const o = { v: 0 };
+      gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)), scrollTrigger: { trigger: el, start: 'top 90%' } });
+    });
+    gsap.from('.builder__intro > *', { y: 50, autoAlpha: 0, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: '.builder', start: 'top 80%' } });
+    gsap.from('.builder__group', { y: 50, autoAlpha: 0, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: '.builder__form', start: 'top 85%' } });
+    gsap.from('.ticket', { y: 120, rotate: 8, autoAlpha: 0, duration: 1.5, scrollTrigger: { trigger: '.builder', start: 'top 70%' } });
   }
 
   /* ---------- contacto ---------- */

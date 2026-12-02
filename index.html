@@ -65,6 +65,7 @@
       <a href="#clientes" class="nav__link"><span data-text="Clientes">Clientes</span></a>
       <a href="#trabajos" class="nav__link"><span data-text="Trabajos">Trabajos</span></a>
       <a href="#servicios" class="nav__link"><span data-text="Servicios">Servicios</span></a>
+      <a href="#planes" class="nav__link"><span data-text="Planes">Planes</span></a>
       <a href="#contacto" class="nav__link"><span data-text="Contacto">Contacto</span></a>
     </nav>
     <div class="nav__right">
@@ -79,7 +80,8 @@
       <a href="#clientes"><small>01</small>Clientes</a>
       <a href="#trabajos"><small>02</small>Trabajos</a>
       <a href="#servicios"><small>03</small>Servicios</a>
-      <a href="#contacto"><small>04</small>Contacto</a>
+      <a href="#planes"><small>04</small>Planes</a>
+      <a href="#contacto"><small>05</small>Contacto</a>
     </nav>
     <div class="menu__foot">
       <a href="https://www.instagram.com/gabrielabustosdz/" target="_blank" rel="noopener">Instagram</a>
@@ -584,10 +586,180 @@
       </div>
     </section>
 
+    <!-- ===== PLANES ===== -->
+    <section class="plans section section--dark" id="planes">
+      <div class="plans__head">
+        <span class="eyebrow eyebrow--light">(05) Planes</span>
+        <h2 class="big-title big-title--light">
+          <span class="line"><span class="split">ELEGÍ TU</span></span>
+          <span class="line"><span class="split">PLAN</span> <span class="hand hand--pink">o armalo a medida</span></span>
+        </h2>
+        <p class="plans__lead" data-reveal>Tres planes de gestión de redes como punto de partida. Cada marca es distinta: cualquiera se puede ajustar, o podés armar el tuyo desde cero.</p>
+      </div>
+
+      <div class="plans__grid">
+        <article class="plan" data-plan="basico">
+          <header class="plan__head">
+            <span class="plan__tier">01</span>
+            <h3 class="plan__name">Básico</h3>
+            <p class="plan__pitch">Para empezar a tener presencia constante.</p>
+          </header>
+          <div class="plan__hero"><strong>2</strong><span>posts por semana<br /><em>o 1 post + 1 reel</em></span></div>
+          <ul class="plan__list">
+            <li><b>2</b> historias por semana</li>
+            <li>Copywriting</li>
+            <li>Calendario de contenido</li>
+            <li>Diseño</li>
+          </ul>
+          <button class="plan__cta" type="button" data-use-plan="basico"><span>Ajustar este plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+
+        <article class="plan plan--featured" data-plan="pro">
+          <span class="plan__badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><path d="M50 2l11 30 32-2-25 20 10 31-28-18-28 18 10-31L7 30l32 2z"/></svg>
+          </span>
+          <span class="plan__ribbon">Recomendado</span>
+          <header class="plan__head">
+            <span class="plan__tier">02</span>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__pitch">Más formatos para ganar alcance.</p>
+          </header>
+          <div class="plan__hero"><strong>2</strong><span>posts por semana<br /><em>o 1 post + 1 reel</em></span></div>
+          <ul class="plan__list">
+            <li><b>1</b> carrusel de fotos</li>
+            <li><b>3</b> historias por semana</li>
+            <li>Copywriting</li>
+            <li>Calendario de contenido</li>
+            <li>Diseño</li>
+          </ul>
+          <button class="plan__cta" type="button" data-use-plan="pro"><span>Ajustar este plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+
+        <article class="plan" data-plan="premium">
+          <header class="plan__head">
+            <span class="plan__tier">03</span>
+            <h3 class="plan__name">Premium</h3>
+            <p class="plan__pitch">Máximo volumen de contenido.</p>
+          </header>
+          <div class="plan__hero"><strong>3</strong><span>posts por semana<br /><em>+ 2 reels</em></span></div>
+          <ul class="plan__list">
+            <li><b>3</b> historias por semana</li>
+            <li><b>2</b> carruseles por semana</li>
+            <li>Calendario de contenido</li>
+          </ul>
+          <button class="plan__cta" type="button" data-use-plan="premium"><span>Ajustar este plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+      </div>
+
+      <p class="plans__note" data-reveal><span class="plans__star" aria-hidden="true">✦</span><span>Los videos y fotos para reels y carruseles los proporciona la marca: yo me encargo de la edición del contenido. ¿Necesitás que también lo grabe? Sumá <b>Grabación UGC</b> en tu plan a medida.</span></p>
+
+      <!-- Armador de plan a medida -->
+      <div class="builder" id="a-medida">
+        <div class="builder__intro">
+          <span class="eyebrow eyebrow--light">Plan a medida</span>
+          <h3 class="builder__title">Armá tu <span class="hand hand--pink">paquete</span></h3>
+          <p>Elegí cuánto contenido necesitás por semana y qué servicios sumar. Te respondo con una propuesta pensada para tu marca.</p>
+        </div>
+
+        <form class="builder__form" novalidate>
+          <fieldset class="builder__group">
+            <legend>Contenido por semana</legend>
+            <div class="qty" data-key="posts" data-label="Posts" data-max="7">
+              <span class="qty__name">Posts</span>
+              <div class="qty__ctrl">
+                <button type="button" class="qty__btn" data-delta="-1" aria-label="Menos posts">−</button>
+                <output class="qty__val" aria-live="polite">0</output>
+                <button type="button" class="qty__btn" data-delta="1" aria-label="Más posts">+</button>
+              </div>
+            </div>
+            <div class="qty" data-key="reels" data-label="Reels" data-max="7">
+              <span class="qty__name">Reels</span>
+              <div class="qty__ctrl">
+                <button type="button" class="qty__btn" data-delta="-1" aria-label="Menos reels">−</button>
+                <output class="qty__val" aria-live="polite">0</output>
+                <button type="button" class="qty__btn" data-delta="1" aria-label="Más reels">+</button>
+              </div>
+            </div>
+            <div class="qty" data-key="carruseles" data-label="Carruseles" data-max="5">
+              <span class="qty__name">Carruseles</span>
+              <div class="qty__ctrl">
+                <button type="button" class="qty__btn" data-delta="-1" aria-label="Menos carruseles">−</button>
+                <output class="qty__val" aria-live="polite">0</output>
+                <button type="button" class="qty__btn" data-delta="1" aria-label="Más carruseles">+</button>
+              </div>
+            </div>
+            <div class="qty" data-key="historias" data-label="Historias" data-max="14">
+              <span class="qty__name">Historias</span>
+              <div class="qty__ctrl">
+                <button type="button" class="qty__btn" data-delta="-1" aria-label="Menos historias">−</button>
+                <output class="qty__val" aria-live="polite">0</output>
+                <button type="button" class="qty__btn" data-delta="1" aria-label="Más historias">+</button>
+              </div>
+            </div>
+            <div class="qty" data-key="interactivas" data-label="Historias interactivas" data-max="7">
+              <span class="qty__name">Historias interactivas <small>encuestas, “deslizá para ver”…</small></span>
+              <div class="qty__ctrl">
+                <button type="button" class="qty__btn" data-delta="-1" aria-label="Menos historias interactivas">−</button>
+                <output class="qty__val" aria-live="polite">0</output>
+                <button type="button" class="qty__btn" data-delta="1" aria-label="Más historias interactivas">+</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="builder__group">
+            <legend>Servicios incluidos</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="extra" value="Copywriting" /><span>Copywriting</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Calendario de contenido" /><span>Calendario de contenido</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Diseño" /><span>Diseño</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Pauta en redes" /><span>Pauta en redes</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Gestión de comunidad" /><span>Gestión de comunidad</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Guiones para reels" /><span>Guiones para reels</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="Grabación UGC" /><span>Grabación UGC</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="builder__group">
+            <legend>Redes</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="red" value="Instagram" checked /><span>Instagram</span></label>
+              <label class="chip"><input type="checkbox" name="red" value="TikTok" /><span>TikTok</span></label>
+              <label class="chip"><input type="checkbox" name="red" value="Facebook" /><span>Facebook</span></label>
+              <label class="chip"><input type="checkbox" name="red" value="LinkedIn" /><span>LinkedIn</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="builder__group builder__group--text">
+            <legend>Tu marca</legend>
+            <label class="field"><span>Nombre de la marca</span><input type="text" name="marca" autocomplete="organization" placeholder="Ej: Fuego &amp; Mate" /></label>
+            <label class="field"><span>Algo más que quieras contarme <small>(opcional)</small></span><textarea name="nota" rows="3" placeholder="Rubro, objetivos, fechas importantes…"></textarea></label>
+          </fieldset>
+        </form>
+
+        <div class="builder__dock" aria-hidden="true"><span><b class="builder__dock-count">0</b> ítems en tu plan</span><button class="builder__dock-btn" type="button" tabindex="-1">Ver resumen ↓</button></div>
+
+        <aside class="ticket" aria-label="Resumen de tu plan">
+          <div class="ticket__top">
+            <span class="ticket__label">Tu plan</span>
+            <span class="ticket__base">A medida</span>
+          </div>
+          <ul class="ticket__lines"></ul>
+          <p class="ticket__empty">Sumá contenido o servicios para ver tu plan acá.</p>
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="ticket__hand">Sin precios fijos: te paso una propuesta según lo que elijas ✦</p>
+          <div class="ticket__actions">
+            <a class="btn btn--red ticket__send" href="mailto:gabrielabustosdb@gmail.com" data-magnetic><span>Enviar mi plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></a>
+            <button class="ticket__copy" type="button">Copiar resumen</button>
+            <button class="ticket__reset" type="button">Empezar de cero</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ===== CONTACTO ===== -->
     <section class="contact" id="contacto">
       <div class="contact__top">
-        <span class="eyebrow eyebrow--light">(05) Contacto</span>
+        <span class="eyebrow eyebrow--light">(06) Contacto</span>
         <h2 class="contact__title" aria-label="Gracias">
           <span class="line"><span class="split">GRACIAS</span></span>
         </h2>

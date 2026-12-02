@@ -806,6 +806,32 @@ html.detail-open { overflow: hidden; }
 .footer { margin-top: clamp(4rem, 8vw, 6rem); padding-top: 1.5rem; border-top: 1px solid rgba(246,245,241,.25); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
 .footer__clock time { font-variant-numeric: tabular-nums; }
 
+/* crédito Nativo Estudio Web (estética del estudio: noche estrellada, blanco y azul) */
+.credit {
+  --nativo-blue: #2f7bd6;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .55rem .9rem;
+  padding: .85rem var(--pad);
+  background:
+    radial-gradient(1px 1px at 12% 40%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 75%, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 41% 22%, rgba(140,200,160,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 68%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 78% 30%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 72%, rgba(140,200,160,.45) 50%, transparent 51%),
+    #05070d;
+  color: rgba(255,255,255,.62); font-size: .8rem; letter-spacing: .01em; line-height: 1.2;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.credit__text { margin: 0; }
+.credit__logo { display: inline-flex; align-items: center; color: #fff; font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; transition: color .3s; }
+.credit__arrow { width: .95em; height: .95em; fill: currentColor; margin: .55em -.18em 0 0; position: relative; z-index: 1; }
+.credit__sep { width: 1px; height: 1rem; background: rgba(255,255,255,.18); }
+.credit__link { color: rgba(255,255,255,.78); transition: color .3s; }
+.credit__ig { display: inline-flex; color: rgba(255,255,255,.78); transition: color .3s; }
+.credit__ig svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.credit__ig .credit__ig-dot { fill: currentColor; stroke: none; }
+.credit__logo:hover, .credit__link:hover, .credit__ig:hover { color: var(--nativo-blue); }
+
 .toast {
   position: fixed; left: 50%; bottom: 2rem; z-index: 160; transform: translate(-50%, calc(100% + 3rem));
   background: var(--ink); color: var(--paper); padding: .9rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
@@ -1013,6 +1039,8 @@ html.detail-open { overflow: hidden; }
   .contact__polaroid { max-width: 12.5rem; padding: .6rem .6rem 0; }
   .contact__polaroid figcaption { font-size: 1.3rem; padding: .4rem 0 .6rem; }
   .footer { margin-top: 3.5rem; flex-direction: column; gap: .4rem; font-size: .85rem; }
+  .credit { padding: 1rem var(--pad) 1.1rem; font-size: .75rem; }
+  .credit__text { width: 100%; text-align: center; }
 
   .toast { bottom: 1.2rem; max-width: calc(100vw - 2rem); text-align: center; }
 }

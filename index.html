@@ -162,12 +162,12 @@
 
         <div class="stats">
           <div class="stat" data-reveal>
-            <span class="stat__num"><span data-count="7">7</span></span>
+            <span class="stat__num"><span data-count="8">8</span></span>
             <span class="stat__label">marcas y proyectos acompañados</span>
           </div>
           <div class="stat" data-reveal>
-            <span class="stat__num"><span data-count="6">6</span></span>
-            <span class="stat__label">rubros distintos: moda, turismo, educación, web, política y producto</span>
+            <span class="stat__num"><span data-count="7">7</span></span>
+            <span class="stat__label">rubros distintos: moda, turismo, educación, web, inmobiliario, política y producto</span>
           </div>
           <div class="stat" data-reveal>
             <span class="stat__num"><span data-count="11.2" data-decimals="1">11,2</span>K</span>
@@ -190,7 +190,7 @@
           <span class="line"><span class="split">MARCAS QUE</span></span>
           <span class="line"><span class="split">CONFIARON</span> <span class="hand hand--red">en mí ♥</span></span>
         </h2>
-        <p class="clients__lead" data-reveal>7 marcas, 6 rubros. Estrategia, contenido, comunidad y pauta, de punta a punta. <span class="hand">tocá cada marca para ver qué hice ↓</span></p>
+        <p class="clients__lead" data-reveal>8 marcas, 7 rubros. Estrategia, contenido, comunidad y pauta, de punta a punta. <span class="hand">tocá cada marca para ver qué hice ↓</span></p>
       </div>
 
       <div class="clients__grid">
@@ -214,6 +214,11 @@
           <span class="client__plus" aria-hidden="true"></span>
           <span class="client__info"><span class="client__name">Nativo Estudio Web</span><span class="client__svc">Redes · Pauta</span></span>
         </button>
+        <button class="client" type="button" data-detail="rodriguez" data-tilt data-cursor="Ver" aria-haspopup="dialog">
+          <span class="client__logo client__logo--wide"><img src="assets/img/rodriguez-logo-card.webp" alt="" loading="lazy" /></span>
+          <span class="client__plus" aria-hidden="true"></span>
+          <span class="client__info"><span class="client__name">Rodriguez Inmobiliaria</span><span class="client__svc">Identidad visual · Plantillas</span></span>
+        </button>
         <button class="client" type="button" data-detail="franca" data-tilt data-cursor="Ver" aria-haspopup="dialog">
           <span class="client__logo"><img src="assets/img/logo-franca.webp" alt="" loading="lazy" /></span>
           <span class="client__plus" aria-hidden="true"></span>
@@ -224,8 +229,8 @@
           <span class="client__plus" aria-hidden="true"></span>
           <span class="client__info"><span class="client__name">Trisha Acc.</span><span class="client__svc">Manejo de redes</span></span>
         </button>
-        <button class="client client--wide" type="button" data-detail="juntos" data-tilt data-cursor="Ver" aria-haspopup="dialog">
-          <span class="client__logo client__logo--ig"><img src="assets/img/juntos-perfil.webp" alt="" loading="lazy" /></span>
+        <button class="client" type="button" data-detail="juntos" data-tilt data-cursor="Ver" aria-haspopup="dialog">
+          <span class="client__logo client__logo--avatar"><img src="assets/img/juntos-avatar.webp" alt="" loading="lazy" /><span class="client__handle">@santiagorossi.juntos</span></span>
           <span class="client__plus" aria-hidden="true"></span>
           <span class="client__info"><span class="client__name">Juntos · Partido político</span><span class="client__svc">Edición de reels</span></span>
         </button>
@@ -308,11 +313,40 @@
           </div>
         </header>
         <div class="detail__body">
-          <p class="detail__desc">Estudio de diseño y desarrollo de páginas web y sistemas a medida. Comunicación B2B pensada para pymes, con piezas que explican el valor de lo digital en un lenguaje simple: <em>“¿Seguís organizando todo en Excel?”</em> y <em>“Lo que nadie te dijo sobre tener tu página web”</em>. Gestión de la cuenta y campañas de pauta.</p>
-          <ul class="tags"><li>Manejo de redes</li><li>Pauta</li><li>Contenido B2B</li><li>Edición de reels</li></ul>
+          <p class="detail__desc">Estudio de diseño y desarrollo de páginas web y sistemas a medida. Comunicación B2B pensada para pymes, con piezas que explican el valor de lo digital en un lenguaje simple: <em>“¿Seguís organizando todo en Excel?”</em> y <em>“Lo que nadie te dijo sobre tener tu página web”</em>. Gestión de la cuenta y campañas de pauta. Desde el estudio también desarrollé propuestas de identidad visual para sus clientes, como <em>Rodriguez Inmobiliaria</em>.</p>
+          <ul class="tags"><li>Manejo de redes</li><li>Pauta</li><li>Contenido B2B</li><li>Edición de reels</li><li>Identidad visual</li></ul>
           <div class="detail__media">
             <figure><div class="reel reel--sm"><video src="assets/video/nativo.mp4" poster="assets/img/poster-nativo.webp" muted loop playsinline preload="none" aria-label="Reel para Nativo Estudio Web: vos ideas, nosotros desarrollamos, juntos creamos la página ideal para tu negocio" data-autoplay></video><span class="rec"><i></i>REC</span></div><figcaption>Reel de marca</figcaption></figure>
             <figure><div class="phone phone--sm"><div class="phone__screen"><img src="assets/img/ig-nativo.webp" alt="Perfil de Instagram de Nativo Estudio Web" /></div></div><figcaption>Feed de Instagram</figcaption></figure>
+          </div>
+        </div>
+      </template>
+
+      <template id="detail-rodriguez">
+        <header class="detail__head">
+          <span class="detail__logo"><img src="assets/img/rodriguez-logo-card.webp" alt="" style="inset: 6%; width: 88%; height: 88%;" /></span>
+          <div>
+            <span class="detail__sector">Inmobiliaria · Vedia (Bs. As.)</span>
+            <h3 class="detail__name" id="detail-title">Rodriguez Inmobiliaria</h3>
+            <p class="detail__role">Identidad visual &amp; plantillas de Instagram · desde Nativo Estudio Web</p>
+          </div>
+        </header>
+        <div class="detail__body">
+          <p class="detail__desc">Propuesta de identidad visual para la inmobiliaria: <em>tres propuestas de logotipo</em> que exploran distintos recursos visuales manteniendo la paleta roja de la marca, y un paquete de <em>plantillas editables para Instagram</em> (propiedades en venta, alquileres y terrenos) para que puedan gestionar su cuenta de forma simple y autónoma.</p>
+          <p class="detail__desc">También propuse historias interactivas <em>“Deslizá para ver”</em>: una primera historia con la casa tapada que genera intriga y una segunda que la revela con sus especificaciones.</p>
+          <ul class="tags"><li>Identidad visual</li><li>Diseño de logotipo</li><li>Plantillas de Instagram</li><li>Stories</li></ul>
+          <div class="detail__metrics">
+            <div><strong>3</strong><span>propuestas de logotipo</span></div>
+            <div><strong>3</strong><span>formatos de post: venta, alquiler y terreno</span></div>
+          </div>
+          <div class="detail__media">
+            <figure class="detail__wide"><div class="logo-trio">
+                <span><img src="assets/img/rodriguez-logo-1.webp" alt="Propuesta de logotipo 1 para Rodriguez Inmobiliaria: casas con techo rojo" loading="lazy" /></span>
+                <span><img src="assets/img/rodriguez-logo-2.webp" alt="Propuesta de logotipo 2 para Rodriguez Inmobiliaria: edificio de líneas modernas" loading="lazy" /></span>
+                <span><img src="assets/img/rodriguez-logo-3.webp" alt="Propuesta de logotipo 3 para Rodriguez Inmobiliaria: techo con nombre en caja" loading="lazy" /></span>
+              </div><figcaption>Propuestas de logotipo</figcaption></figure>
+            <figure><div class="post post--plain"><img src="assets/img/rodriguez-post.webp" alt="Plantilla de post: casa en venta en Vedia" /></div><figcaption>Plantilla de post</figcaption></figure>
+            <figure><img class="detail__mockup" src="assets/img/rodriguez-mockup.webp" alt="La plantilla publicada en Instagram, en un teléfono" /><figcaption>Así se ve en el feed</figcaption></figure>
           </div>
         </div>
       </template>
@@ -349,7 +383,7 @@
 
       <template id="detail-juntos">
         <header class="detail__head">
-          <span class="detail__logo detail__logo--photo"><img src="assets/img/juntos-perfil.webp" alt="" style="object-position: 8% 50%" /></span>
+          <span class="detail__logo detail__logo--photo"><img src="assets/img/juntos-avatar.webp" alt="" /></span>
           <div>
             <span class="detail__sector">Comunicación política</span>
             <h3 class="detail__name" id="detail-title">Juntos</h3>
@@ -372,7 +406,7 @@
 
     <div class="marquee marquee--outline" aria-hidden="true">
       <div class="marquee__track">
-        <span>Trisha</span><i>★</i><span>Tinnavo</span><i>★</i><span>Fuego &amp; Mate</span><i>★</i><span>Nativo</span><i>★</i><span>Franca.</span><i>★</i><span>Inglés con Gabi</span><i>★</i><span>Juntos</span><i>★</i>
+        <span>Trisha</span><i>★</i><span>Tinnavo</span><i>★</i><span>Fuego &amp; Mate</span><i>★</i><span>Nativo</span><i>★</i><span>Rodriguez</span><i>★</i><span>Franca.</span><i>★</i><span>Inglés con Gabi</span><i>★</i><span>Juntos</span><i>★</i>
       </div>
     </div>
 
@@ -435,6 +469,28 @@
             </div>
           </article>
 
+          <article class="panel panel--case panel--brand">
+            <div class="case__media"><div class="logo-trio">
+              <span><img src="assets/img/rodriguez-logo-1.webp" alt="Propuesta de logotipo 1 para Rodriguez Inmobiliaria: casas con techo rojo" loading="lazy" /></span>
+              <span><img src="assets/img/rodriguez-logo-2.webp" alt="Propuesta de logotipo 2 para Rodriguez Inmobiliaria: edificio de líneas modernas" loading="lazy" /></span>
+              <span><img src="assets/img/rodriguez-logo-3.webp" alt="Propuesta de logotipo 3 para Rodriguez Inmobiliaria: techo con nombre en caja" loading="lazy" /></span>
+            </div></div>
+            <div class="case__info">
+              <span class="case__kicker">Identidad visual · desde Nativo</span>
+              <h3>Rodriguez Inmobiliaria</h3>
+              <p>Tres propuestas de logotipo con la paleta roja de la marca y un paquete de plantillas editables para su Instagram.</p>
+              <ul class="case__kpis"><li><b>3</b> propuestas de logotipo</li><li>Plantillas de venta, alquiler y terreno</li><li>Stories “Deslizá para ver”</li></ul>
+            </div>
+          </article>
+
+          <article class="panel panel--mock">
+            <div class="mock">
+              <img class="mock__post" src="assets/img/rodriguez-post.webp" alt="Plantilla de post de Instagram para Rodriguez Inmobiliaria: casa en venta en Vedia" loading="lazy" />
+              <img class="mock__phone" src="assets/img/rodriguez-mockup.webp" alt="La plantilla publicada en el perfil de Instagram, en un teléfono" loading="lazy" />
+            </div>
+            <div class="reel__cap"><span>Rodriguez Inmobiliaria</span><b>Plantilla de post para Instagram</b></div>
+          </article>
+
           <article class="panel panel--case">
             <div class="case__media"><div class="phone"><div class="phone__screen"><img src="assets/img/ig-fuegoymate.webp" alt="Perfil de Instagram de Fuego &amp; Mate" loading="lazy" /></div></div></div>
             <div class="case__info">
@@ -490,7 +546,7 @@
           <span class="service__num">01</span>
           <h3>Creación y edición de contenido</h3>
           <svg class="arrow-draw" viewBox="0 0 220 90" aria-hidden="true"><path d="M6 20c20 60 90 70 150 40 20-10 34-24 50-40M186 18l20 2-4 22"/></svg>
-          <ul><li>Creación y edición de videos</li><li>Diseño de imágenes y posts</li><li>Guiones para reels y UGC</li></ul>
+          <ul><li>Creación y edición de videos</li><li>Diseño de imágenes y posts</li><li>Identidad visual y plantillas</li><li>Guiones para reels y UGC</li></ul>
         </article>
         <article class="service" data-reveal>
           <span class="service__num">02</span>
